@@ -1,0 +1,208 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Allmänt */
+body {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+}
+
+h1 {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Sihuvudet är kvar när man skrollar ner */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Sidhuvud/Navigeringsmeny */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 3rem;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e85d04;
+}
+
+/* Länkar i sidhuvudet */
+.navbar-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar-links a {
+    color: #582f0e;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 1rem 1.7rem;
+    border-radius: 5px;
+    transition: 0.1s ease;
+}
+
+/* När muspekaren förs över länk */
+.navbar-links a:hover {
+    background-color: #f0e0cc;
+    color: #582f0e;
+}
+
+/* Aktiv sida */
+.navbar-links a.active {
+    background-color: #f0e0cc;
+    color: #582f0e;
+    border: 1.5px solid #e85d04;
+}
+
+/* Logotyp i sidhuvudet */
+.logo {
+    width: 140px;
+    height: auto;
+}
+
+/* Hero-sektion med skogsbild */
+.hero {
+    background-image: url(images/example-1.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    width: 100%;
+    height: 530px;
+}
+
+/* Ger texten i hero-sektionen en mörk transparent färg som bakgrund */
+.hero-box {
+    background-color: rgba(88, 47, 14, 0.71);
+    width: 100%; 
+    height: 100%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Färgsätter och centrerar texten i hero-sektionen */
+.hero h1, 
+.hero p {
+    color: #f9f9f9;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    margin-bottom: 1rem;
+    margin-top: 0;
+}
+
+.hero p {
+    font-size: 1.8rem;
+}
+
+/* Knapp till bokningssida */
+.hero-button {
+    margin-top: 1rem;
+}
+
+.hero-button a {
+    text-decoration: none;
+    display: inline-block;
+    background-color: #e85d04;
+    color: #f9f9f9;
+    font-size: 1.5rem;
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    border: 1.5px solid #f8f9fa;
+    transition: 0.1s ease;
+}
+
+/* Byter bakgrundsfärg och färg när muspekaren förs över knappen */
+.hero-button a:hover {
+    background-color: #582f0e;
+    color: #f9f9f9;
+}
+
+/* Gemensam footer med information om adress */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 1rem 3rem;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e85d04;
+}
+
+.footer h3 {
+    color: #582f0e;
+    margin-bottom: 2rem;
+}
+
+.footer p {
+    color: #17191C;
+}
+
+/* Hamburgarmeny dold på stora skärmar */
+.menu-toggle {
+    background: none;
+    display: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    /* Visa hamburgarmeny */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 40px;
+        height: 30px;
+    }
+
+    
+    .menu-toggle span {
+        display: block;
+        background-color: #582f0e;
+        border-radius: 3px;
+        width: 100%;
+        height: 4px;
+    }
+
+    /* Dölj navigeringslänkarna från början */
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e85d04;
+    }
+
+    /* Visa menyn när den öppnas */
+    .navbar-links.open {
+        display: flex;
+    }
+
+    .navbar-links a {
+        width: 100%;
+        max-width: 220px;
+        text-align: center;
+        font-size: 16px;
+        padding: 0.8rem;
+    }
+}
+
+/* Phone */
